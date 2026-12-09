@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' xmlns='http://www.w3.org/1999/xhtml'
+      xmlns:b='http://www.google.com/2005/gml/b'
+      xmlns:data='http://www.google.com/2005/gml/data'
+      xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1, maximum-scale=1' name='viewport'/>
+  <meta content='TRAD INDIA Demo Trading Platform' name='description'/>
+  <title>TRAD INDIA | Demo Trading</title>
+  <b:include data='blog' name='all-head-content'/>
+  <b:skin><![CDATA[
+    :root{--bg:#080d18;--panel:#101a2b;--panel2:#142137;--line:#24334b;--text:#eef4ff;--muted:#91a1ba;--gold:#f4c45e;--green:#18c78a;--red:#ff6376;--blue:#4b8cff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 20% 0%,#17243a 0,#080d18 40%);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+    .wrap{max-width:1400px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 20px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:1px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ffe08a,#bd8525);display:grid;place-items:center;color:#111;font-weight:1000}
+    .tag{font-size:10px;color:#111;background:var(--gold);padding:5px 8px;border-radius:20px;font-weight:900;vertical-align:middle}
+    .topright{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);background:#101a2b;color:var(--muted);padding:9px 12px;border-radius:10px;font-size:12px}
+    .btn{padding:11px 15px;border-radius:10px;font-weight:800;background:var(--gold);color:#151515}.btn.secondary{background:#1b2a42;color:var(--text);border:1px solid var(--line)}.btn.green{background:var(--green);color:#03160f}.btn.red{background:var(--red);color:#26070c}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .hero{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(110deg,#17243a,#101827);margin-bottom:16px}
+    .hero h1{font-size:clamp(23px,4vw,36px);margin:0 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.5}.hero-stat{min-width:180px;text-align:right}.hero-stat small{color:var(--muted)}.hero-stat strong{display:block;font-size:26px;color:var(--gold);margin-top:5px}
+    .grid{display:grid;grid-template-columns:1.1fr 1.9fr 1fr;gap:14px}.card{background:linear-gradient(180deg,#121e31,#0e1726);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.card h3{font-size:15px;margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:12px}
+    .balance{font-size:28px;font-weight:900;color:var(--gold);margin:5px 0}.statrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1e2b40;font-size:13px}.statrow:last-child{border:0}
+    .market-list{display:flex;flex-direction:column;gap:7px}.market{display:flex;justify-content:space-between;align-items:center;padding:11px;border-radius:11px;background:#0b1422;border:1px solid transparent;cursor:pointer}.market.active{border-color:var(--gold);background:#1b2638}.market b{display:block;font-size:13px}.market small{color:var(--muted);font-size:11px}.price{text-align:right;font-weight:800;font-size:13px}.up{color:var(--green)}.down{color:var(--red)}
+    .charthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.charthead strong{font-size:17px}.chartbox{height:270px;margin-top:12px;background:linear-gradient(180deg,#0b1422,#0b1320);border:1px solid #1e2d43;border-radius:12px;overflow:hidden;position:relative}
+    canvas{width:100%;height:100%;display:block}.chartnote{position:absolute;left:12px;top:10px;color:#8ea1bd;font-size:10px;pointer-events:none}
+    .tradeform{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted)}.field input,.field select{width:100%;background:#0a1422;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:11px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}
+    .tradeactions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.tradeactions button{padding:13px;border-radius:10px;font-weight:900}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{padding:10px 14px;border-radius:10px;background:#111d30;color:var(--muted);border:1px solid var(--line);font-size:12px;font-weight:800}.tab.active{background:#27364d;color:var(--gold);border-color:#66532b}
+    .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #1d2b40;font-size:12px}th{color:var(--muted);font-weight:700}td{color:#e4ecfa}
+    .empty{text-align:center;color:var(--muted);padding:25px;font-size:13px}.notice{padding:11px 13px;background:#302817;border:1px solid #66532b;border-radius:10px;color:#f5d78f;font-size:12px;line-height:1.5;margin:12px 0}
+    .modal{position:fixed;inset:0;background:#020611d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal.show{display:flex}.modalbox{width:min(420px,100%);background:#111d30;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 25px 80px #0009}.modalbox h2{margin:0 0 8px}.modalbox p{color:var(--muted);font-size:12px;line-height:1.5}.modalbox .field{margin:12px 0}.modalactions{display:flex;gap:9px;margin-top:15px}.modalactions button{flex:1}
+    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f2c45f;color:#171717;padding:12px 17px;border-radius:11px;font-weight:800;font-size:12px;display:none;z-index:40;box-shadow:0 8px 30px #0008}.toast.show{display:block}
+    .footer{text-align:center;color:#71829c;font-size:11px;padding:24px 10px}.hide{display:none!important}
+    @media(max-width:1000px){.grid{grid-template-columns:1fr 1.5fr}.tradecard{grid-column:1/-1}.tradeform{grid-template-columns:1fr 1fr}}
+    @media(max-width:680px){.wrap{padding:12px}.hero{align-items:flex-start;flex-direction:column}.hero-stat{text-align:left}.grid{grid-template-columns:1fr}.tradecard{grid-column:auto}.chartbox{height:230px}.topright{width:100%;justify-content:space-between}.brand{font-size:19px}.card{padding:14px}}
+  ]]></b:skin>
+</head>
+<body>
+<div class='wrap'>
+  <header class='top'>
+    <div class='brand'><div class='logo'>T</div><div>TRAD INDIA <span class='tag'>DEMO</span><div class='small muted' style='font-weight:500;letter-spacing:2px;margin-top:3px'>TRADE SMART. PRACTICE FIRST.</div></div></div>
+    <div class='topright'><span class='pill' id='userBadge'>Guest Mode</span><button class='btn secondary' id='authBtn' onclick='openAuth()'>Login / Register</button><button class='btn' onclick='resetDemo()'>Reset Demo</button></div>
+  </header>
+  <section class='hero'>
+    <div><h1>Practice the markets. <span style='color:var(--gold)'>Risk-free.</span></h1><p>Explore a simulated trading environment with virtual funds.<br/>No real deposits, withdrawals or live orders.</p></div>
+    <div class='hero-stat'><small>DEMO ACCOUNT BALANCE</small><strong id='heroBalance'>$10,000.00</strong><small id='heroUser'>Create an account to begin</small></div>
+  </section>
+  <div class='notice'>DEMO ONLY: All balances, prices, orders and profit/loss shown here are simulated. This theme does not connect to a broker or execute real trades. Do not deposit real money.</div>
+  <main class='grid'>
+    <section class='card'>
+      <h3>Market Watch <span class='small muted'>(simulated prices)</span></h3>
+      <div class='market-list' id='marketList'></div>
+      <div class='statrow'><span class='muted'>Market status</span><b class='up'>● Demo Open</b></div>
+      <div class='statrow'><span class='muted'>Price refresh</span><b>Every 3 seconds</b></div>
+    </section>
+    <section class='card'>
+      <div class='charthead'><div><div class='small muted'>SELECTED MARKET</div><strong id='chartSymbol'>BTC / USD</strong></div><div style='text-align:right'><strong id='chartPrice'>$67,500.00</strong><div class='small up' id='chartChange'>+0.00%</div></div></div>
+      <div class='chartbox'><canvas id='priceChart'></canvas><div class='chartnote'>Illustrative demo chart • not exchange data</div></div>
+      <div class='statrow'><span class='muted'>Demo high</span><b id='dayHigh'>$68,000.00</b></div>
+      <div class='statrow'><span class='muted'>Demo low</span><b id='dayLow'>$66,900.00</b></div>
+    </section>
+    <section class='card tradecard'>
+      <h3>Place Demo Trade</h3>
+      <div class='field'><label>Order type</label><select id='orderType'><option value='market'>Market Order</option></select></div>
+      <div class='tradeform' style='margin-top:10px'>
+        <div class='field'><label>Amount (USD)</label><input id='tradeAmount' type='number' min='1' step='1' value='100'/></div>
+        <div class='field'><label>Leverage</label><select id='leverage'><option value='1'>1x</option><option value='2'>2x</option><option value='5'>5x</option><option value='10'>10x</option></select></div>
+        <div class='field full'><label>Estimated position size</label><input id='positionSize' readonly='readonly' value='$100.00'/></div>
+      </div>
+      <div class='tradeactions'><button class='btn green' onclick="placeTrade('BUY')">BUY / LONG</button><button class='btn red' onclick="placeTrade('SELL')">SELL / SHORT</button></div>
+      <p class='small muted' style='line-height:1.5'>Orders use virtual funds only. Leverage increases simulated exposure and risk.</p>
+    </section>
+  </main>
+  <div class='tabs'>
+    <button class='tab active' onclick="showTab('positions',this)">Open Positions</button>
+    <button class='tab' onclick="showTab('history',this)">Trade History</button>
+    <button class='tab' onclick="showTab('wallet',this)">Demo Wallet</button>
+    <button class='tab' onclick="showTab('profile',this)">Profile</button>
+  </div>
+  <section class='card' id='positionsPanel'><h3>Open Positions</h3><div class='tablewrap' id='positionsTable'></div></section>
+  <section class='card hide' id='historyPanel'><h3>Trade History</h3><div class='tablewrap' id='historyTable'></div></section>
+  <section class='card hide' id='walletPanel'><h3>Demo Wallet</h3><div class='balance' id='walletBalance'>$10,000.00</div><p class='small muted'>Virtual USD balance for practice only.</p><div style='display:flex;gap:9px;flex-wrap:wrap'><button class='btn secondary' onclick="walletAction('add')">Add Demo Funds</button><button class='btn secondary' onclick="walletAction('withdraw')">Demo Withdraw</button></div><div class='notice'>These controls only change your local demo balance. They do not accept or send payments.</div></section>
+  <section class='card hide' id='profilePanel'><h3>Account Profile</h3><div class='statrow'><span class='muted'>Name</span><b id='profileName'>Guest</b></div><div class='statrow'><span class='muted'>Email</span><b id='profileEmail'>Not signed in</b></div><div class='statrow'><span class='muted'>Account type</span><b>DEMO</b></div><div class='statrow'><span class='muted'>Created</span><b id='profileDate'>—</b></div><button class='btn secondary' style='margin-top:12px' onclick='logout()'>Logout</button></section>
+  <footer class='footer'>© <span id='year'></span> TRAD INDIA • Demo Trading Platform • Practice responsibly.</footer>
+</div>
+<div class='modal' id='authModal'><div class='modalbox'><h2 id='authTitle'>Welcome to TRAD INDIA</h2><p>Register or sign in to your demo account on this browser.</p><div class='field'><label>Full name (registration)</label><input id='authName' placeholder='Your name'/></div><div class='field'><label>Email</label><input id='authEmail' type='email' placeholder='you@example.com'/></div><div class='field'><label>Password</label><input id='authPassword' type='password' placeholder='At least 6 characters'/></div><div class='modalactions'><button class='btn secondary' onclick='closeAuth()'>Cancel</button><button class='btn' id='authSubmit' onclick='authenticate()'>Register</button></div><button class='tab' style='width:100%;margin-top:12px' onclick='toggleAuthMode()' id='authToggle'>Already registered? Login</button><p class='small'>Demo account data is stored in this browser only. Do not use a real password.</p></div></div>
+<div class='toast' id='toast'></div>
+<script type='text/javascript'>
+//<![CDATA[
+(function(){
+const KEY='tradindia_demo_v1';
+const defaults={balance:10000,user:null,users:[],positions:[],history:[],selected:'BTC',prices:{BTC:67500,ETH:3520,BNB:590,SOL:148},seed:0};
+let state=load(),mode='register',selected='BTC',series=[];
+const assets=[{id:'BTC',name:'Bitcoin',price:67500},{id:'ETH',name:'Ethereum',price:3520},{id:'BNB',name:'BNB',price:590},{id:'SOL',name:'Solana',price:148}];
+function load(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){return JSON.parse(JSON.stringify(defaults));}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function money(n){return '$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function user(){return state.user;}
+function price(id){return Number(state.prices[id]||assets.find(a=>a.id===id).price);}
+function renderMarkets(){
+ const box=document.getElementById('marketList');
+ box.innerHTML=assets.map(a=>{let p=price(a.id),old=a.price,change=((p-old)/old*100);return `<div class="market ${selected===a.id?'active':''}" data-id="${a.id}"><div><b>${a.id}/USD</b><small>${a.name}</small></div><div class="price">${money(p)}<small class="${change>=0?'up':'down'}">${change>=0?'+':''}${change.toFixed(2)}%</small></div></div>`}).join('');
+ box.querySelectorAll('.market').forEach(el=>el.addEventListener('click',()=>selectMarket(el.dataset.id)));
+}
+function selectMarket(id){selected=id;state.selected=id;save();renderAll();}
+function renderChart(){
+ let a=assets.find(x=>x.id===selected),p=price(selected);
+ document.getElementById('chartSymbol').textContent=selected+' / USD';
+ document.getElementById('chartPrice').textContent=money(p);
+ let arr=series.length?series:[p*.992,p*.996,p*.991,p*.998,p*.995,p*1.001,p*.999,p];
+ let first=arr[0],chg=(p-first)/first*100;
+ let cc=document.getElementById('chartChange');cc.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'%';cc.className='small '+(chg>=0?'up':'down');
+ document.getElementById('dayHigh').textContent=money(Math.max(...arr));document.getElementById('dayLow').textContent=money(Math.min(...arr));
+ let c=document.getElementById('priceChart'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;
+ c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='#1d2c42';ctx.lineWidth=1;for(let i=1;i<5;i++){let y=h*i/5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ let min=Math.min(...arr)*.998,max=Math.max(...arr)*1.002,range=max-min||1;
+ ctx.beginPath();arr.forEach((v,i)=>{let x=10+(w-20)*i/(arr.length-1),y=h-18-(v-min)/range*(h-40);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+ ctx.strokeStyle='#f4c45e';ctx.lineWidth=2;ctx.stroke();
+ ctx.lineTo(w-10,h-18);ctx.lineTo(10,h-18);ctx.closePath();ctx.fillStyle='rgba(244,196,94,.08)';ctx.fill();
+}
+function pnl(pos){return (price(pos.asset)-pos.entry)*pos.qty*(pos.side==='BUY'?1:-1);}
+function renderPositions(){
+ let rows=state.positions;
+ document.getElementById('positionsTable').innerHTML=rows.length?`<table><thead><tr><th>Asset</th><th>Side</th><th>Entry</th><th>Current</th><th>Size</th><th>Unrealized P/L</th><th></th></tr></thead><tbody>${rows.map(p=>{let v=pnl(p);return `<tr><td><b>${p.asset}/USD</b></td><td class="${p.side==='BUY'?'up':'down'}">${p.side}</td><td>${money(p.entry)}</td><td>${money(price(p.asset))}</td><td>${money(p.margin*p.leverage)}</td><td class="${v>=0?'up':'down'}">${v>=0?'+':''}${money(v)}</td><td><button class="btn secondary" onclick="closeTrade('${p.id}')">Close</button></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">No open positions. Place a demo trade to get started.</div>';
+}
+function renderHistory(){let rows=state.history;document.getElementById('historyTable').innerHTML=rows.length?`<table><thead><tr><th>Asset</th><th>Side</th><th>Entry</th><th>Exit</th><th>Realized P/L</th><th>Closed</th></tr></thead><tbody>${rows.slice().reverse().map(p=>`<tr><td>${p.asset}/USD</td><td>${p.side}</td><td>${money(p.entry)}</td><td>${money(p.exit)}</td><td class="${p.pnl>=0?'up':'down'}">${p.pnl>=0?'+':''}${money(p.pnl)}</td><td>${new Date(p.closed).toLocaleString()}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No completed demo trades yet.</div>';}
+function renderProfile(){document.getElementById('profileName').textContent=user()?.name||'Guest';document.getElementById('profileEmail').textContent=user()?.email||'Not signed in';document.getElementById('profileDate').textContent=user()?.created?new Date(user().created).toLocaleDateString():'—';}
+function renderAll(){
+ document.getElementById('heroBalance').textContent=money(state.balance);
+ document.getElementById('walletBalance').textContent=money(state.balance);
+ document.getElementById('userBadge').textContent=user()?user().name:'Guest Mode';
+ document.getElementById('heroUser').textContent=user()?'Demo account active':'Register to save a local demo profile';
+ document.getElementById('authBtn').textContent=user()?'Account':'Login / Register';
+ renderMarkets();renderChart();renderPositions();renderHistory();renderProfile();
+ let amount=document.getElementById('tradeAmount'),lev=document.getElementById('leverage');document.getElementById('positionSize').value=money((Number(amount.value)||0)*(Number(lev.value)||1));
+}
+window.openAuth=()=>{if(user()){showTab('profile',document.querySelectorAll('.tab')[3]);return;}document.getElementById('authModal').classList.add('show');};
+window.closeAuth=()=>document.getElementById('authModal').classList.remove('show');
+window.toggleAuthMode=()=>{mode=mode==='register'?'login':'register';document.getElementById('authTitle').textContent=mode==='register'?'Create demo account':'Welcome back';document.getElementById('authSubmit').textContent=mode==='register'?'Register':'Login';document.getElementById('authToggle').textContent=mode==='register'?'Already registered? Login':'New here? Create account';document.getElementById('authName').parentElement.classList.toggle('hide',mode==='login');};
+window.authenticate=()=>{
+ let name=document.getElementById('authName').value.trim(),email=document.getElementById('authEmail').value.trim().toLowerCase(),pass=document.getElementById('authPassword').value;
+ if(!email||pass.length<6||(mode==='register'&&!name)){toast('Please complete all required fields.');return;}
+ if(mode==='register'){if(state.users.some(u=>u.email===email)){toast('Email already registered on this browser.');return;}let u={name,email,pass,created:Date.now()};state.users.push(u);state.user={name,email,created:u.created};state.balance=10000;toast('Demo account created. $10,000 added.');}
+ else{let u=state.users.find(x=>x.email===email&&x.pass===pass);if(!u){toast('Incorrect email or password.');return;}state.user={name:u.name,email:u.email,created:u.created};toast('Welcome back!');}
+ save();closeAuth();renderAll();
+};
+window.logout=()=>{state.user=null;save();renderAll();toast('Logged out.');};
+window.placeTrade=(side)=>{
+ if(!user()){openAuth();toast('Register or login before trading.');return;}
+ let amount=Number(document.getElementById('tradeAmount').value),lev=Number(document.getElementById('leverage').value);
+ if(!Number.isFinite(amount)||amount<=0){toast('Enter a valid trade amount.');return;}
+ if(amount>state.balance){toast('Not enough demo balance.');return;}
+ let entry=price(selected),qty=(amount*lev)/entry;
+ state.balance-=amount;
+ state.positions.push({id:'T'+Date.now()+Math.random().toString(16).slice(2,6),asset:selected,side,entry,qty,margin:amount,leverage:lev,opened:Date.now()});
+ save();renderAll();toast(side+' demo position opened.');
+};
+window.closeTrade=(id)=>{
+ let i=state.positions.findIndex(p=>p.id===id);if(i<0)return;
+ let p=state.positions[i],result=pnl(p),returned=p.margin+result;
+ state.balance+=Math.max(0,returned);
+ state.history.push({asset:p.asset,side:p.side,entry:p.entry,exit:price(p.asset),pnl:result,closed:Date.now()});
+ state.positions.splice(i,1);save();renderAll();toast('Position closed. Realized P/L: '+money(result));
+};
+window.walletAction=(kind)=>{
+ if(!user()){openAuth();return;}
+ let amount=Number(prompt(kind==='add'?'Add virtual demo funds (USD):':'Demo withdrawal amount (USD):','500'));
+ if(!Number.isFinite(amount)||amount<=0)return;
+ if(kind==='withdraw'&&amount>state.balance){toast('Insufficient demo balance.');return;}
+ state.balance+=kind==='add'?amount:-amount;save();renderAll();toast('Demo wallet updated.');
+};
+window.resetDemo=()=>{if(!confirm('Reset all local demo account data, trades and balance?'))return;localStorage.removeItem(KEY);state=load();series=[];renderAll();toast('Demo data reset.');};
+window.showTab=(name,el)=>{['positions','history','wallet','profile'].forEach(x=>document.getElementById(x+'Panel').classList.toggle('hide',x!==name));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active');};
+function tick(){
+ assets.forEach(a=>{let p=price(a.id),move=(Math.random()-.49)*.0018;state.prices[a.id]=Math.max(.01,p*(1+move));});
+ series.push(price(selected));if(series.length>38)series.shift();save();renderAll();
+}
+document.getElementById('tradeAmount').addEventListener('input',renderAll);document.getElementById('leverage').addEventListener('change',renderAll);
+document.getElementById('year').textContent=new Date().getFullYear();
+if(!state.prices||!Object.keys(state.prices).length)state.prices=Object.fromEntries(assets.map(a=>[a.id,a.price]));
+selected=state.selected||'BTC';renderAll();series=Array.from({length:24},(_,i)=>price(selected)*(0.995+Math.random()*.01));renderChart();
+setInterval(tick,3000);window.addEventListener('resize',renderChart);
+})();
+//]]>
+</script>
+<b:section id='main' class='main' maxwidgets='1' showaddelement='no'></b:section>
+</body>
+</html>
