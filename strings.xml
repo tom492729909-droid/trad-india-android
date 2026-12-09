@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">TRAD INDIA</string>
+    <!-- Replace this with your published Blogger URL after publishing the theme. -->
+    <string name="website_url">https://YOUR-BLOGGER-URL.blogspot.com/</string>
+</resources>
